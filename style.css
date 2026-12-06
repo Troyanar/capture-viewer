@@ -7,6 +7,7 @@ video { width: 100%; height: 100%; object-fit: contain; display: block; backgrou
 #bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: rgba(16,16,18,.78); backdrop-filter: blur(8px); transition: opacity .25s; }
 body.idle { cursor: none; }
 body.idle #bar { opacity: 0; pointer-events: none; }
+body.baroff #bar { display: none; }
 button, select { background: transparent; color: inherit; border: 1px solid transparent; border-radius: 4px; font: inherit; padding: 4px 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
 select { background: #222; border-color: #444; }
 button:hover, button:focus-visible, button.on { background: #333; border-color: #555; }

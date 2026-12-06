@@ -24,7 +24,8 @@ Not affiliated with Elgato or Corsair.
 | ↑ / ↓ | Volume ±5 % |
 | C | Save instant replay clip |
 | R | Start/stop recording |
-| H | Hide control bar |
+| H / right-click | Toggle control bar on/off (stays off until toggled back) |
+| Click into picture | Close open panels |
 
 Only one app can use a capture card at a time: close Elgato Studio / OBS before starting.
 

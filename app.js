@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const v = $('v'), msg = $('msg');
 
 // ---------- Einstellungen ----------
-const S = Object.assign({ quality: '1080', vol: 100, muted: false, delay: 0, pan: 0, sink: '', scale: 'contain', replayOn: true, replayLen: 30 },
+const S = Object.assign({ quality: '1080', vol: 100, muted: false, delay: 0, pan: 0, sink: '', scale: 'contain', replayOn: true, replayLen: 30, barOff: false },
   JSON.parse(localStorage.getItem('captureViewer') || '{}'));
 const save = () => localStorage.setItem('captureViewer', JSON.stringify(S));
 const errors = [], saved = [];
@@ -198,6 +198,16 @@ const topUi = on => { topOn = on; $('top').classList.toggle('on', on); };
 if (window.capture) { $('top').hidden = false; $('top').onclick = toggleTop; $('openDir').hidden = false; $('openDir').onclick = () => window.capture.openFolder(); }
 const togglePip = () => (document.pictureInPictureElement ? document.exitPictureInPicture() : v.requestPictureInPicture()).catch(e => toast('Bild-im-Bild nicht möglich: ' + e.message));
 v.addEventListener('dblclick', toggleFs);
+const closePanels = () => document.querySelectorAll('.panel').forEach(x => x.classList.remove('open'));
+v.addEventListener('click', closePanels);
+// Leiste dauerhaft aus: Mausbewegung holt sie nicht zurück, nur H oder Rechtsklick
+const barUi = () => document.body.classList.toggle('baroff', S.barOff);
+function toggleBar() {
+  S.barOff = !S.barOff; save(); barUi(); closePanels();
+  if (S.barOff) toast('Leiste aus – H oder Rechtsklick blendet sie wieder ein');
+}
+$('barOff').onclick = toggleBar;
+v.addEventListener('contextmenu', e => { e.preventDefault(); toggleBar(); });
 
 let idleT = 0, menuOpen = false;
 const panelOpen = () => document.querySelector('.panel.open');
@@ -255,17 +265,17 @@ addEventListener('keydown', e => {
   if (arrow && /^(INPUT|SELECT)$/.test(e.target.tagName)) return;
   const act = { f: toggleFs, f11: toggleFs, p: togglePip, m: () => $('mute').click(), c: saveReplay, r: toggleManual,
     t: () => window.capture && toggleTop(),
-    h: () => { clearTimeout(idleT); document.body.classList.add('idle'); },
+    h: toggleBar,
     arrowup: () => setVol(S.vol + 5), arrowdown: () => setVol(S.vol - 5),
-    escape: () => { document.querySelectorAll('.panel').forEach(x => x.classList.remove('open')); if (fsOn) toggleFs(); } }[k];
-  if (act) { e.preventDefault(); act(); if (k !== 'h') awake(); } // preventDefault verhindert auch die Buchstaben-Suche im fokussierten Dropdown
+    escape: () => { closePanels(); if (fsOn) toggleFs(); } }[k];
+  if (act) { e.preventDefault(); act(); awake(); } // preventDefault verhindert auch die Buchstaben-Suche im fokussierten Dropdown
 });
 document.addEventListener('change', e => e.target.tagName === 'SELECT' && e.target.blur());
 if (!window.capture) document.addEventListener('fullscreenchange', () => $('fs').classList.toggle('on', !!document.fullscreenElement));
 navigator.mediaDevices.addEventListener('devicechange', fillSinks);
 
 // ---------- Start ----------
-applyAudio(); replayUi(); dirUi();
+applyAudio(); replayUi(); dirUi(); barUi();
 $('quality').value = S.quality; $('scale').value = S.scale; v.style.objectFit = S.scale;
 connect().then(fillSinks);
 awake();
