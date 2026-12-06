@@ -1,0 +1,28 @@
+{
+  "name": "capture-viewer",
+  "productName": "Capture Viewer",
+  "version": "1.0.0",
+  "description": "Lightweight capture card viewer with instant replay (Electron)",
+  "main": "main.js",
+  "author": "Capture Viewer",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "local.capture-viewer",
+    "productName": "Capture Viewer",
+    "icon": "icon.png",
+    "files": ["main.js", "preload.js", "viewer.html", "style.css", "app.js", "icon.png"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "perMachine": false, "allowElevation": false, "createDesktopShortcut": true, "createStartMenuShortcut": true },
+    "linux": { "target": ["AppImage", "deb"], "category": "AudioVideo" }
+  }
+}

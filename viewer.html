@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Capture Viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="v" autoplay playsinline muted></video>
+<div id="msg"></div>
+<div id="toast" role="status"></div>
+
+<div id="bar">
+  <button id="mute" title="Stummschalten (M)" aria-label="Stummschalten">
+    <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+  <input id="vol" type="range" min="0" max="200" step="1" title="Lautstärke (↑/↓)" aria-label="Lautstärke">
+  <span id="volTxt">100 %</span>
+  <div id="meter" title="Pegel"><i></i></div>
+  <button data-panel="pTon" title="Ton-Einstellungen" aria-label="Ton-Einstellungen">
+    <svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><b>Ton</b></button>
+  <span class="sep"></span>
+  <select id="quality" title="Qualität" aria-label="Qualität"><option value="1080">1080p60</option><option value="2160">4K60</option></select>
+  <select id="scale" title="Skalierung" aria-label="Skalierung"><option value="contain">Einpassen</option><option value="cover">Füllen</option><option value="fill">Strecken</option><option value="none">1:1</option></select>
+  <span id="info">–</span>
+  <span class="grow"></span>
+  <button id="clip" title="Letzte Sekunden speichern (C)" aria-label="Clip speichern">
+    <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M8 5l-3 4M13 5l-3 4M18 5l-3 4"/></svg><b id="clipTxt">Clip 30 s</b></button>
+  <button id="rec" title="Aufnahme starten/stoppen (R)" aria-label="Aufnahme">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" class="dot"/></svg><b id="recTxt">Aufnahme</b></button>
+  <button data-panel="pClip" title="Clip-Einstellungen" aria-label="Clip-Einstellungen">
+    <svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></button>
+  <span class="sep"></span>
+  <button id="pip" title="Bild-im-Bild (P)" aria-label="Bild-im-Bild">
+    <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M12 12h7v5h-7z" class="f"/></svg></button>
+  <button id="top" hidden title="Immer im Vordergrund (T)" aria-label="Immer im Vordergrund">
+    <svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3zM12 15v6"/></svg></button>
+  <button id="fs" title="Vollbild (F, F11, Doppelklick)" aria-label="Vollbild">
+    <svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <button data-panel="pHelp" title="Hilfe" aria-label="Hilfe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h0"/></svg></button>
+
+  <div class="panel" id="pTon">
+    <label>Ausgabe <select id="sink" aria-label="Ton-Ausgabe"></select></label>
+    <label>Verzögerung <input id="delay" type="range" min="0" max="500" step="5" aria-label="Ton-Verzögerung"><output id="delayTxt"></output></label>
+    <label>Balance <input id="pan" type="range" min="-100" max="100" step="5" aria-label="Balance"><output id="panTxt"></output></label>
+  </div>
+  <div class="panel" id="pClip">
+    <label><input id="replayOn" type="checkbox"> Instant Replay</label>
+    <label>Länge <select id="replayLen" aria-label="Replay-Länge"><option value="30">30 s</option><option value="60">60 s</option><option value="120">120 s</option></select></label>
+    <label>Clip-Ordner <button id="dir">Wählen …</button></label>
+    <span id="dirName"></span>
+    <button id="openDir" hidden>Ordner öffnen</button>
+  </div>
+  <div class="panel" id="pHelp">
+    <table>
+      <tr><td>F / F11 / Doppelklick</td><td>Vollbild</td></tr>
+      <tr><td>P</td><td>Bild-im-Bild</td></tr>
+      <tr><td>M</td><td>Stumm</td></tr>
+      <tr><td>↑ / ↓</td><td>Lautstärke ±5 %</td></tr>
+      <tr><td>C</td><td>Letzte Sekunden als Clip speichern</td></tr>
+      <tr><td>R</td><td>Aufnahme starten/stoppen</td></tr>
+      <tr><td>T</td><td>Immer im Vordergrund (nur App)</td></tr>
+      <tr><td>H</td><td>Leiste ausblenden (Nur Bild)</td></tr>
+      <tr><td>Esc</td><td>Vollbild / Menü schließen</td></tr>
+    </table>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
